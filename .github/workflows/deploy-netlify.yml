@@ -1,0 +1,38 @@
+name: Deploy no Netlify
+
+# A cada push na branch main, o site é buildado e publicado automaticamente
+# no Netlify (https://projetottk1.netlify.app).
+# O token fica no segredo NETLIFY_AUTH_TOKEN (Settings > Secrets and variables > Actions).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar build de produção
+        run: npm run build
+
+      - name: Publicar no Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          npm install -g netlify-cli
+          netlify deploy --dir=dist --prod \
+            --site-id 0e55fc73-972f-4bdc-b3f2-81e4039c9500 \
+            --auth "$NETLIFY_AUTH_TOKEN"
