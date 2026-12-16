@@ -33,6 +33,6 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           npm install -g netlify-cli
-          netlify deploy --dir=dist --prod \
-            --site-id 0e55fc73-972f-4bdc-b3f2-81e4039c9500 \
+          netlify deploy --dir=dist --prod --no-build \
+            --site 0e55fc73-972f-4bdc-b3f2-81e4039c9500 \
             --auth "$NETLIFY_AUTH_TOKEN"
